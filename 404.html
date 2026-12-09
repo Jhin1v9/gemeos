@@ -1,0 +1,183 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"><title>Central de Controle — GÊMEOS</title><style>
+:root{--bg:#070b14;--bg2:#0a0f1c;--card:#0d1424;--card2:#111a30;--border:#1a2540;--border2:#243560;--txt:#e2e8f8;--mut:#5a6b94;--mut2:#3d4a6e;--cy:#00d4ff;--pu:#8b5cf6;--ok:#00e68c;--warn:#ffb020;--bad:#ff4757;--mono:'JetBrains Mono','Fira Code',monospace;--sans:'Inter','Segoe UI',system-ui,sans-serif}
+*{margin:0;padding:0;box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--txt);font-family:var(--sans);font-size:14px;line-height:1.5;min-height:100vh;padding-bottom:80px}
+a{color:var(--cy);text-decoration:none}
+a:hover{text-decoration:underline}
+.ic{vertical-align:middle;flex-shrink:0}
+
+/* ── Header ── */
+.hdr{position:sticky;top:0;z-index:100;background:rgba(7,11,20,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);padding:0 16px;height:52px;display:flex;align-items:center;gap:10px}
+.hdr-logo{display:flex;align-items:center;gap:8px;font-weight:700;font-size:15px;letter-spacing:-.02em}
+.hdr-logo .ic{color:var(--cy)}
+.hdr-sub{font-size:11px;color:var(--mut);font-family:var(--mono)}
+.hdr-right{margin-left:auto;display:flex;align-items:center;gap:8px}
+.live-dot{width:7px;height:7px;border-radius:50%;background:var(--ok);animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+
+/* ── Layout ── */
+.wrap{max-width:1200px;margin:0 auto;padding:16px}
+@media(min-width:768px){.wrap{padding:24px}}
+
+/* ── Cards ── */
+.grid{display:grid;grid-template-columns:1fr;gap:10px;margin-bottom:16px}
+@media(min-width:640px){.grid{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:960px){.grid{grid-template-columns:repeat(4,1fr)}}
+.grid-2{display:grid;grid-template-columns:1fr;gap:10px;margin-bottom:16px}
+@media(min-width:768px){.grid-2{grid-template-columns:2fr 1fr}}
+.card{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:14px;transition:border-color .2s}
+.card:hover{border-color:var(--border2)}
+.card-h{display:flex;align-items:center;gap:7px;margin-bottom:10px;color:var(--mut);font-size:10px;text-transform:uppercase;letter-spacing:.1em;font-weight:600}
+.card-h .ic{color:var(--mut2)}
+.card-v{font-size:24px;font-weight:700;font-family:var(--mono);letter-spacing:-.03em}
+.card-s{font-size:11px;color:var(--mut);margin-top:2px}
+
+/* ── Progress ── */
+.prog{height:6px;background:var(--bg2);border-radius:99px;overflow:hidden;margin-top:8px}
+.prog>i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--cy),var(--pu));position:relative;overflow:hidden;transition:width .6s ease}
+.prog>i::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.2),transparent);animation:shim 2.5s infinite}
+@keyframes shim{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
+
+/* ── Table ── */
+.tbl{width:100%;border-collapse:collapse;font-size:12px}
+.tbl th{padding:8px 10px;text-align:left;color:var(--mut);font-weight:600;font-size:10px;text-transform:uppercase;letter-spacing:.08em;border-bottom:1px solid var(--border)}
+.tbl td{padding:9px 10px;border-bottom:1px solid var(--border);vertical-align:middle}
+.tbl tr:last-child td{border-bottom:none}
+.tbl tr:hover td{background:rgba(0,212,255,.02)}
+.tbl .mono{font-family:var(--mono);font-size:11px}
+
+/* ── Tags ── */
+.tag{display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:5px;font-size:10px;font-weight:600;letter-spacing:.03em;white-space:nowrap}
+
+/* ── Timeline ── */
+.tl{position:relative;padding-left:16px}
+.tl::before{content:'';position:absolute;left:4px;top:6px;bottom:6px;width:1px;background:var(--border2)}
+.tl-i{position:relative;padding:5px 0 5px 8px;font-size:12px}
+.tl-i::before{content:'';position:absolute;left:-15px;top:10px;width:7px;height:7px;border-radius:50%;background:var(--cy);border:2px solid var(--bg)}
+.tl-i.warn::before{background:var(--warn)}
+.tl-i.err::before{background:var(--bad)}
+.tl-i.ok::before{background:var(--ok)}
+.tl-t{color:var(--mut2);font-family:var(--mono);font-size:10px}
+.tl-b{color:var(--txt);margin-top:1px}
+.tl-b b{color:var(--cy);font-weight:600}
+
+/* ── Donut ── */
+.donut-w{display:flex;align-items:center;gap:14px}
+.donut{width:76px;height:76px;border-radius:50%;background:conic-gradient(var(--cy) 0 0%,var(--border) 0% 100%);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.donut>div{width:56px;height:56px;border-radius:50%;background:var(--card);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:15px;font-family:var(--mono)}
+
+/* ── Bottom Nav (mobile-first) ── */
+.bnav{position:fixed;bottom:0;left:0;right:0;z-index:100;background:rgba(7,11,20,.95);backdrop-filter:blur(16px);border-top:1px solid var(--border);display:flex;padding:4px 0 calc(4px + env(safe-area-inset-bottom))}
+.bnav a{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 2px;color:var(--mut);font-size:9px;font-weight:600;letter-spacing:.03em;text-transform:uppercase;transition:color .2s}
+.bnav a:hover{text-decoration:none}
+.bnav a.on{color:var(--cy)}
+.bnav a .ic{opacity:.7}
+.bnav a.on .ic{opacity:1}
+@media(min-width:768px){.bnav{display:none}.wrap{padding-bottom:24px}}
+
+/* ── Desktop sidebar ── */
+.sidebar{display:none}
+@media(min-width:768px){
+  body{padding-bottom:0}
+  .sidebar{display:block;position:fixed;left:0;top:52px;bottom:0;width:200px;background:var(--bg2);border-right:1px solid var(--border);padding:16px 10px;z-index:50}
+  .sidebar a{display:flex;align-items:center;gap:9px;padding:8px 10px;border-radius:7px;color:var(--mut);font-size:12px;font-weight:600;margin-bottom:2px;transition:all .15s}
+  .sidebar a:hover{background:var(--card);color:var(--txt);text-decoration:none}
+  .sidebar a.on{background:var(--card);color:var(--cy);border-left:2px solid var(--cy)}
+  .main{margin-left:200px}
+}
+
+/* ── Misc ── */
+.section-t{font-size:11px;text-transform:uppercase;letter-spacing:.12em;color:var(--mut);font-weight:700;margin:18px 0 8px;display:flex;align-items:center;gap:6px}
+.section-t .ic{color:var(--mut2)}
+.agent-row{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--border)}
+.agent-row:last-child{border-bottom:none}
+.agent-av{width:32px;height:32px;border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.agent-av.luna{background:rgba(0,212,255,.1);color:var(--cy)}
+.agent-av.venus{background:rgba(139,92,246,.1);color:var(--pu)}
+.agent-info{flex:1;min-width:0}
+.agent-name{font-weight:600;font-size:13px}
+.agent-meta{font-size:10px;color:var(--mut);font-family:var(--mono);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.foot{padding:20px 16px;text-align:center;color:var(--mut2);font-size:10px;font-family:var(--mono);border-top:1px solid var(--border);margin-top:24px}
+.kbd{font-family:var(--mono);font-size:10px;background:var(--bg2);border:1px solid var(--border);border-radius:4px;padding:1px 5px;color:var(--mut)}
+</style></head><body>
+<header class="hdr">
+  <div class="hdr-logo"><svg class="ic " width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg> GÊMEOS</div>
+  <div class="hdr-sub">mission control</div>
+  <div class="hdr-right">
+    <span class="live-dot"></span>
+    <span style="font-size:10px;color:var(--mut);font-family:var(--mono)">STANDBY</span>
+  </div>
+</header>
+
+<nav class="sidebar">
+  <a href="./" class="on"><svg class="ic " width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg> Visão Geral</a><a href="./missao-atual/" class=""><svg class="ic " width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg> Missão</a><a href="./missao-atual/#tasks" class=""><svg class="ic " width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg> Tarefas</a><a href="./missao-atual/#history" class=""><svg class="ic " width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l4 2"/></svg> Historial</a><a href="./#agents" class=""><svg class="ic " width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M15 2v2M15 20v2M2 15h2M2 9h2M20 15h2M20 9h2M9 2v2M9 20v2"/></svg> Agentes</a>
+</nav>
+
+<div class="main"><div class="wrap">
+<div class="section-t"><svg class="ic " width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg> Visão Geral</div>
+
+<div class="grid">
+  <div class="card">
+    <div class="card-h"><svg class="ic " width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg> Andamento</div>
+    <div class="donut-w">
+      <div class="donut"><div>0%</div></div>
+      <div>
+        <div class="card-v" style="font-size:18px">0/1</div>
+        <div class="card-s">tarefas completas</div>
+        <div class="prog" style="margin-top:6px"><i style="width:0%"></i></div>
+      </div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-h"><svg class="ic " width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg> Rodadas</div>
+    <div class="card-v">0</div>
+    <div class="card-s">trocas A↔B</div>
+    <div style="margin-top:8px;display:flex;gap:6px;flex-wrap:wrap">
+      <span class="tag" style="color:var(--bad);background:var(--bad)18;border:1px solid var(--bad)30">OFF</span>
+      
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-h"><svg class="ic " width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg> Reflexões</div>
+    <div class="card-v">0</div>
+    <div class="card-s">0 respondidas · 0 erros</div>
+    <div class="card-s" style="margin-top:4px"><svg class="ic " width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> 362min atrás</div>
+  </div>
+  <div class="card">
+    <div class="card-h"><svg class="ic " width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="14" x="2" y="3" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg> Controle de Tela</div>
+    <div class="card-v" style="font-size:16px;color:var(--mut)">FECHADO</div>
+    <div class="card-s">aguardando pedido</div>
+  </div>
+</div>
+
+<div class="section-t" id="agents"><svg class="ic " width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M15 2v2M15 20v2M2 15h2M2 9h2M20 15h2M20 9h2M9 2v2M9 20v2"/></svg> Agentes</div>
+<div class="card">
+  <div class="agent-row">
+    <div class="agent-av luna"><svg class="ic " width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></div>
+    <div class="agent-info">
+      <div class="agent-name">MAIN-001 · Luna</div>
+      <div class="agent-meta">conductora · bridge · todas as tools</div>
+    </div>
+    <span class="tag" style="color:var(--ok);background:var(--ok)18;border:1px solid var(--ok)30">ATIVA</span>
+  </div>
+  <div class="agent-row">
+    <div class="agent-av venus"><svg class="ic " width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/></svg></div>
+    <div class="agent-info">
+      <div class="agent-name">VENUS-001 · Vênus</div>
+      <div class="agent-meta">sem aba registrada</div>
+    </div>
+    <span class="tag" style="color:var(--bad);background:var(--bad)18;border:1px solid var(--bad)30">OFFLINE</span>
+  </div>
+</div>
+<div class="section-t"><svg class="ic " width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l4 2"/></svg> Atividade Recente</div>
+<div class="card"><div class="tl"><div class="tl-i "><div class="tl-t">22:01:09 · Sistema</div><div class="tl-b"><b>todolist_add</b> todolist_add</div></div></div></div>
+<div style="margin-top:14px"><a href="./missao-atual/" class="card" style="display:flex;align-items:center;gap:10px;padding:12px 14px"><svg class="ic " width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg><div><div style="font-weight:600;font-size:13px">Missão atual</div><div style="font-size:11px;color:var(--mut)">abrir página da missão →</div></div></a></div>
+</div></div>
+
+<nav class="bnav">
+  <a href="./" class="on"><svg class="ic " width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg><span>Visão Geral</span></a><a href="./missao-atual/" class=""><svg class="ic " width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg><span>Missão</span></a><a href="./missao-atual/#tasks" class=""><svg class="ic " width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg><span>Tarefas</span></a><a href="./missao-atual/#history" class=""><svg class="ic " width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l4 2"/></svg><span>Historial</span></a><a href="./#agents" class=""><svg class="ic " width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M15 2v2M15 20v2M2 15h2M2 9h2M20 15h2M20 9h2M9 2v2M9 20v2"/></svg><span>Agentes</span></a>
+</nav>
+
+<div class="foot">GÊMEOS Mission Control · Nexo Digital · 09/12/2026, 05:03:24 · <a href="https://github.com/Jhin1v9/gemeos" style="color:var(--mut2)">repo</a></div>
+</body></html>
