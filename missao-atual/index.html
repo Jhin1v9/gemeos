@@ -1,0 +1,45 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Missão GÊMEOS — Andamento</title><style>
+:root{--bg:#0a0e1a;--card:#121a2e;--card2:#0f1526;--txt:#dbe4ff;--mut:#7a8ab8;--cy:#22d3ee;--pu:#a78bfa;--ok:#34d399;--warn:#fbbf24;--bad:#f87171}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--txt);font-family:'Segoe UI',system-ui,sans-serif;padding:24px;min-height:100vh}
+h1{font-size:1.4rem;background:linear-gradient(90deg,var(--cy),var(--pu));-webkit-background-clip:text;background-clip:text;color:transparent;margin-bottom:4px}
+.sub{color:var(--mut);font-size:.8rem;margin-bottom:20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.card{background:var(--card);border:1px solid #1e2a4a;border-radius:14px;padding:16px;animation:fade .5s ease both}
+.card h2{font-size:.75rem;text-transform:uppercase;letter-spacing:.12em;color:var(--mut);margin-bottom:10px}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.bar{height:10px;background:var(--card2);border-radius:99px;overflow:hidden;margin-top:8px}
+.bar>i{display:block;height:100%;width:0%;background:linear-gradient(90deg,var(--cy),var(--pu));border-radius:99px;position:relative;overflow:hidden}
+.bar>i::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.35),transparent);animation:shim 2s infinite}
+@keyframes shim{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
+.big{font-size:2rem;font-weight:700}
+.tag{display:inline-block;padding:2px 10px;border-radius:99px;font-size:.7rem;margin-right:6px}
+.on{background:rgba(52,211,153,.15);color:var(--ok)}.off{background:rgba(248,113,113,.15);color:var(--bad)}
+.pend{background:rgba(251,191,36,.15);color:var(--warn)}
+table{width:100%;border-collapse:collapse;font-size:.8rem}
+td,th{padding:7px 8px;border-bottom:1px solid #1e2a4a;text-align:left}
+th{color:var(--mut);font-weight:600;font-size:.68rem;text-transform:uppercase}
+tr:hover td{background:rgba(34,211,238,.04)}
+.av{display:inline-block;width:26px;height:26px;border-radius:50%;text-align:center;line-height:26px;font-size:.85rem;margin-right:6px}
+.luna{background:rgba(34,211,238,.18)}.venus{background:rgba(167,139,250,.18)}
+.tl{position:relative;padding-left:18px;margin-top:6px}
+.tl::before{content:'';position:absolute;left:5px;top:4px;bottom:4px;width:2px;background:#1e2a4a}
+.tl div{position:relative;padding:4px 0 4px 10px;font-size:.75rem;color:var(--mut)}
+.tl div::before{content:'';position:absolute;left:-17px;top:9px;width:8px;height:8px;border-radius:50%;background:var(--cy)}
+.tl b{color:var(--txt)}
+.donut{width:92px;height:92px;border-radius:50%;background:conic-gradient(var(--cy) 0 0%,#1e2a4a 0% 100%);display:flex;align-items:center;justify-content:center;margin:auto}
+.donut>div{width:66px;height:66px;border-radius:50%;background:var(--card);display:flex;align-items:center;justify-content:center;font-weight:700}
+a{color:var(--cy);text-decoration:none}
+.foot{margin-top:22px;text-align:center;color:var(--mut);font-size:.68rem}
+</style></head><body><h1>🌙💫 Missão GÊMEOS</h1><div class="sub">goal: — · <a href="./">← central</a></div>
+<div class="grid">
+<div class="card"><h2>Andamento</h2><div class="donut"><div>0%</div></div><div class="bar"><i></i></div><div class="sub" style="margin-top:6px">0/1 tarefas · 0 rodadas</div></div>
+<div class="card"><h2>Status</h2><div class="big"><span class="tag off">○ OFF</span></div><div class="sub">tela: <span class="tag off">fechada</span></div></div>
+<div class="card"><h2>Agentes</h2><table><tr><th></th><th>id</th><th>aba</th></tr>
+<tr><td><span class="av luna">🌙</span></td><td>MAIN-001</td><td>Luna (bridge)</td></tr>
+<tr><td><span class="av venus">💫</span></td><td>VENUS-001</td><td><span class="tag off">sem aba</span></td></tr></table></div>
+</div>
+<div class="grid" style="margin-top:14px">
+<div class="card"><h2>📋 Todolist</h2><table><tr><th>#</th><th>tarefa</th><th>status</th><th>por</th></tr><tr><td>T-001</td><td>E2E pacote GÊMEOS</td><td><span class="tag pend">⏳ falta</span></td><td>—</td></tr></table></div>
+<div class="card"><h2>🕘 Timeline</h2><div class="tl"><div>⚙️ <b>todolist_add</b> todolist_add</div></div></div>
+</div><div class="foot">🌙💫 GÊMEOS — Nexo Digital · atualizado 09/12/2026, 03:05:17</div></body></html>
