@@ -30,13 +30,13 @@ tailwind.config = { theme: { extend: {
   .stagger>*:nth-child(9){animation-delay:.43s}.stagger>*:nth-child(10){animation-delay:.48s}
   details>summary{list-style:none} details>summary::-webkit-details-marker{display:none}
   details[open] .chev{transform:rotate(180deg)} .chev{transition:transform .25s}
+  .ubar{display:flex;gap:2px} .ubar span{flex:1;height:26px;border-radius:2px}
 </style>
 </head>
 <body class="bg-ink-50 text-ink-900 font-sans antialiased">
 
 <div class="max-w-md mx-auto min-h-screen pb-32">
 
-  <!-- HEADER -->
   <header class="sticky top-0 z-20 bg-ink-950 text-white px-5 pt-6 pb-5 rounded-b-3xl shadow-lift">
     <div class="flex items-center justify-between">
       <div class="flex items-center gap-2.5">
@@ -59,13 +59,60 @@ tailwind.config = { theme: { extend: {
 
   <main class="px-5 mt-6 space-y-6">
 
+    <!-- RESUMO EXECUTIVO (padrão Attio/Intercom: IA resume, humano mergulha) -->
+    <section id="sec-resumo" class="fade-in">
+      <div class="bg-gradient-to-br from-ink-950 to-ink-900 text-white rounded-2xl shadow-lift p-5">
+        <div class="flex items-center gap-2 mb-2.5">
+          <i data-lucide="sparkles" class="w-4 h-4 text-white/60"></i>
+          <h2 class="text-[11px] font-bold tracking-widest uppercase text-white/50">Resumo executivo</h2>
+        </div>
+        <p class="text-[14px] leading-relaxed text-white/85" id="resumo"></p>
+      </div>
+    </section>
+
+    <!-- NORTH STAR (padrão Stripe/Plausible: 1 número que responde "tá tudo bem?") -->
+    <section id="sec-north" class="fade-in">
+      <div class="bg-white rounded-2xl shadow-card p-5">
+        <div class="flex items-end justify-between">
+          <div>
+            <p class="text-[11px] font-semibold uppercase tracking-wide text-ink-400" id="north-rotulo"></p>
+            <p class="num text-4xl font-extrabold text-ink-950 mt-1" id="north-valor"></p>
+          </div>
+          <div id="north-delta" class="text-right"></div>
+        </div>
+        <div id="north-spark" class="mt-3 flex items-end gap-[3px] h-10"></div>
+      </div>
+    </section>
+
     <!-- MÉTRICAS -->
-    <section>
-      <div class="grid grid-cols-2 gap-3 stagger" id="metrics"></div>
+    <section><div class="grid grid-cols-2 gap-3 stagger" id="metrics"></div></section>
+
+    <!-- SERVIÇOS (padrão statuspage: componentes + uptime bars) -->
+    <section id="sec-servicos">
+      <div class="flex items-center gap-2 mb-3">
+        <i data-lucide="server" class="w-4 h-4 text-ink-400"></i>
+        <h2 class="text-sm font-bold tracking-wide uppercase text-ink-500">Status dos serviços</h2>
+      </div>
+      <div class="bg-white rounded-2xl shadow-card divide-y divide-ink-100 stagger" id="servicos"></div>
     </section>
 
     <!-- BLOCOS -->
     <section class="space-y-3 stagger" id="blocos"></section>
+
+    <!-- TAREFAS (padrão Linear/Height: inbox priorizada) -->
+    <section id="sec-tarefas">
+      <div class="flex items-center justify-between mb-3">
+        <div class="flex items-center gap-2">
+          <i data-lucide="kanban-square" class="w-4 h-4 text-ink-400"></i>
+          <h2 class="text-sm font-bold tracking-wide uppercase text-ink-500">Tarefas atuais</h2>
+        </div>
+        <span id="tarefas-count" class="text-[11px] font-semibold text-ink-400"></span>
+      </div>
+      <div class="bg-white rounded-2xl shadow-card overflow-hidden stagger" id="tarefas"></div>
+      <div class="mt-2 bg-ink-100 rounded-full h-1.5 overflow-hidden">
+        <div id="tarefas-bar" class="h-full bg-accent-600 rounded-full transition-all" style="width:0%"></div>
+      </div>
+    </section>
 
     <!-- BUGS -->
     <section id="sec-bugs">
@@ -97,7 +144,6 @@ tailwind.config = { theme: { extend: {
   </main>
 </div>
 
-<!-- BOTTOM BAR — a um clique de distância -->
 <nav class="fixed bottom-0 inset-x-0 z-30">
   <div class="max-w-md mx-auto px-5 pb-5 pt-8 bg-gradient-to-t from-ink-50 via-ink-50/95 to-transparent">
     <div class="bg-white rounded-2xl shadow-lift p-2 flex gap-2" id="actions"></div>
@@ -110,15 +156,24 @@ const STATUS = {
   andamento:{label:'Em andamento', cls:'bg-amber-50 text-amber-700 border border-amber-200', dot:'bg-amber-500 animate-pulse', icon:'loader-2'},
   bloqueado:{label:'Bloqueado', cls:'bg-rose-50 text-rose-700 border border-rose-200', dot:'bg-rose-500', icon:'octagon-alert'}
 };
+const SVC = {
+  ok:{label:'Operacional', bar:'bg-emerald-500', txt:'text-emerald-600'},
+  degradado:{label:'Degradado', bar:'bg-amber-500', txt:'text-amber-600'},
+  fora:{label:'Fora do ar', bar:'bg-rose-500', txt:'text-rose-600'}
+};
 const SEV = { alta:{l:'Alta',c:'bg-rose-100 text-rose-700'}, media:{l:'Média',c:'bg-amber-100 text-amber-700'}, baixa:{l:'Baixa',c:'bg-ink-100 text-ink-500'} };
 const ITEM_ICON = { ok:['check','text-emerald-500'], fail:['x','text-rose-500'], warn:['alert-triangle','text-amber-500'], wait:['clock','text-ink-400'] };
+const PRI = { p0:['P0','bg-rose-100 text-rose-700'], p1:['P1','bg-amber-100 text-amber-700'], p2:['P2','bg-ink-100 text-ink-600'], p3:['P3','bg-ink-100 text-ink-400'] };
 
 function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+function rel(ts){ try{ const s=(Date.now()-new Date(ts).getTime())/1e3;
+  if(s<60)return'agora'; if(s<3600)return'há '+Math.floor(s/60)+'min'; if(s<86400)return'há '+Math.floor(s/3600)+'h';
+  return'há '+Math.floor(s/86400)+'d'; }catch(e){return ''} }
 
 function render(d){
   document.title = d.titulo + ' — Luna';
   const g = STATUS[d.status_geral] || STATUS.andamento;
-  document.getElementById('h-eyebrow').textContent = d.eyebrow || 'Relatório de progresso';
+  document.getElementById('h-eyebrow').textContent = d.eyebrow || 'Relatório';
   document.getElementById('h-titulo').textContent = d.titulo;
   document.getElementById('h-data').textContent = d.data;
   document.getElementById('h-agente').textContent = d.agente;
@@ -126,13 +181,55 @@ function render(d){
   pill.className = 'text-[11px] font-semibold px-2.5 py-1 rounded-full flex items-center gap-1.5 ' + g.cls;
   pill.innerHTML = '<span class="w-1.5 h-1.5 rounded-full '+g.dot+'"></span>'+g.label;
 
+  // resumo executivo
+  if(d.resumo){ document.getElementById('resumo').textContent = d.resumo; }
+  else document.getElementById('sec-resumo').remove();
+
+  // north star
+  if(d.north){
+    document.getElementById('north-rotulo').textContent = d.north.rotulo;
+    document.getElementById('north-valor').textContent = d.north.valor;
+    if(d.north.delta){
+      const up = d.north.delta.indexOf('+')===0;
+      document.getElementById('north-delta').innerHTML =
+        '<p class="num text-lg font-extrabold '+(up?'text-emerald-600':'text-rose-600')+'">'+esc(d.north.delta)+'</p>'+
+        '<p class="text-[10.5px] text-ink-400">vs período anterior</p>';
+    }
+    if(d.north.serie && d.north.serie.length){
+      const mx = Math.max.apply(null, d.north.serie.map(Math.abs));
+      document.getElementById('north-spark').innerHTML = d.north.serie.map(v=>{
+        const h = Math.max(8, Math.round(Math.abs(v)/mx*40));
+        return '<div class="flex-1 rounded-sm '+(v>=0?'bg-accent-600/80':'bg-rose-400/70')+'" style="height:'+h+'px"></div>';
+      }).join('');
+    }
+  } else document.getElementById('sec-north').remove();
+
+  // métricas
   document.getElementById('metrics').innerHTML = d.metricas.map(m=>
     '<div class="bg-white rounded-2xl shadow-card p-4 flex items-start justify-between fade-in">'+
       '<div><p class="text-[11px] font-semibold uppercase tracking-wide text-ink-400">'+esc(m.rotulo)+'</p>'+
-      '<p class="num text-2xl font-extrabold text-ink-950 mt-1">'+esc(m.valor)+'</p></div>'+
+      '<p class="num text-2xl font-extrabold text-ink-950 mt-1">'+esc(m.valor)+'</p>'+
+      (m.delta?'<p class="num text-[11px] font-semibold mt-0.5 '+(m.delta.indexOf('+')===0?'text-emerald-600':'text-rose-600')+'">'+esc(m.delta)+'</p>':'')+
+      '</div>'+
       '<div class="w-8 h-8 rounded-lg bg-ink-100 flex items-center justify-center shrink-0">'+
       '<i data-lucide="'+m.icone+'" class="w-4 h-4 text-ink-500"></i></div></div>').join('');
 
+  // serviços
+  const sv = document.getElementById('servicos');
+  if(d.servicos && d.servicos.length){
+    sv.innerHTML = d.servicos.map(s=>{
+      const st = SVC[s.status] || SVC.ok;
+      const bars = (s.uptime||[]).map(u=>'<span class="'+(u===0?'bg-rose-400':u===1?'bg-amber-400':'bg-emerald-400')+'" title="'+(u===0?'fora':u===1?'degradado':'ok')+'"></span>').join('');
+      return '<div class="px-4 py-3.5"><div class="flex items-center justify-between">'+
+        '<div class="flex items-center gap-2.5"><span class="w-2 h-2 rounded-full '+st.bar+'"></span>'+
+        '<span class="text-[14px] font-semibold text-ink-900">'+esc(s.nome)+'</span></div>'+
+        '<span class="text-[12px] font-medium '+st.txt+'">'+st.label+'</span></div>'+
+        (bars?'<div class="ubar mt-2.5">'+bars+'</div>':'')+
+        (s.nota?'<p class="text-[11.5px] text-ink-400 mt-1.5">'+esc(s.nota)+'</p>':'')+'</div>';
+    }).join('');
+  } else document.getElementById('sec-servicos').remove();
+
+  // blocos (accordion)
   document.getElementById('blocos').innerHTML = d.blocos.map(b=>{
     const s = STATUS[b.status] || STATUS.andamento;
     const rows = b.itens.map(it=>{
@@ -146,7 +243,7 @@ function render(d){
       '<summary class="flex items-center justify-between gap-3 p-4 cursor-pointer active:bg-ink-50 transition">'+
         '<div class="flex items-center gap-3 min-w-0">'+
           '<div class="w-9 h-9 rounded-xl bg-ink-100 flex items-center justify-center shrink-0">'+
-          '<i data-lucide="'+b.icone+'" class="w-4.5 h-4.5 text-ink-700" style="width:18px;height:18px"></i></div>'+
+          '<i data-lucide="'+b.icone+'" style="width:18px;height:18px" class="text-ink-700"></i></div>'+
           '<div class="min-w-0"><h3 class="text-[15px] font-bold text-ink-950 truncate">'+esc(b.titulo)+'</h3>'+
           (b.sub?'<p class="text-[12px] text-ink-400 truncate">'+esc(b.sub)+'</p>':'')+'</div></div>'+
         '<div class="flex items-center gap-2 shrink-0">'+
@@ -155,27 +252,52 @@ function render(d){
       '<div class="px-4 pb-4"><ul>'+rows+'</ul></div></details>';
   }).join('');
 
+  // tarefas
+  const tks = document.getElementById('tarefas');
+  if(d.tarefas && d.tarefas.length){
+    const done = d.tarefas.filter(t=>t.status==='done').length;
+    document.getElementById('tarefas-count').textContent = done + '/' + d.tarefas.length + ' concluídas';
+    document.getElementById('tarefas-bar').style.width = Math.round(done/d.tarefas.length*100) + '%';
+    const TK = { done:['check-circle-2','text-emerald-500'], doing:['loader-2','text-amber-500 animate-spin'], todo:['circle','text-ink-300'] };
+    tks.innerHTML = d.tarefas.map(t=>{
+      const ic = TK[t.status] || TK.todo;
+      const pr = PRI[t.prioridade] || PRI.p2;
+      return '<div class="flex items-center gap-3 px-4 py-3 border-b border-ink-100 last:border-0">'+
+        '<i data-lucide="'+ic[0]+'" class="w-5 h-5 shrink-0 '+ic[1]+'"></i>'+
+        '<div class="min-w-0 flex-1"><p class="text-[13.5px] font-medium leading-snug '+(t.status==='done'?'text-ink-400 line-through':'text-ink-900')+'">'+esc(t.titulo)+'</p>'+
+        (t.nota?'<p class="text-[11.5px] text-ink-400 mt-0.5">'+esc(t.nota)+'</p>':'')+'</div>'+
+        '<div class="flex items-center gap-1.5 shrink-0">'+
+        (t.dono?'<span class="text-[10px] font-semibold text-ink-400">'+esc(t.dono)+'</span>':'')+
+        '<span class="text-[10px] font-bold px-1.5 py-0.5 rounded '+pr[1]+'">'+pr[0]+'</span></div></div>';
+    }).join('');
+  } else { document.getElementById('sec-tarefas').remove(); }
+
+  // bugs
   const bugsEl = document.getElementById('bugs');
   if(d.bugs && d.bugs.length){
     bugsEl.innerHTML = d.bugs.map(b=>{
-      const sv = SEV[b.severidade] || SEV.media;
+      const sv2 = SEV[b.severidade] || SEV.media;
       return '<div class="bg-white rounded-2xl shadow-card p-4 flex items-start gap-3">'+
         '<div class="w-8 h-8 rounded-lg bg-rose-50 flex items-center justify-center shrink-0">'+
         '<i data-lucide="bug" class="w-4 h-4 text-rose-500"></i></div>'+
         '<div class="min-w-0 flex-1"><div class="flex items-center gap-2 flex-wrap">'+
         '<p class="text-[14px] font-bold text-ink-950">'+esc(b.titulo)+'</p>'+
-        '<span class="text-[10.5px] font-semibold px-2 py-0.5 rounded-full '+sv.c+'">'+sv.l+'</span></div>'+
+        '<span class="text-[10.5px] font-semibold px-2 py-0.5 rounded-full '+sv2.c+'">'+sv2.l+'</span></div>'+
         '<p class="text-[12.5px] text-ink-500 mt-1 leading-snug">'+esc(b.detalhe)+'</p></div></div>';
     }).join('');
   } else document.getElementById('sec-bugs').remove();
 
+  // timeline com data relativa
   document.getElementById('timeline').innerHTML =
     '<div class="relative pl-6 space-y-5 before:absolute before:left-[5px] before:top-1.5 before:bottom-1.5 before:w-px before:bg-ink-200">'+
     d.timeline.map(t=>'<div class="relative">'+
       '<span class="absolute -left-6 top-1 w-[11px] h-[11px] rounded-full bg-white border-2 '+(t.ok===false?'border-rose-400':'border-accent-600')+'"></span>'+
+      '<div class="flex items-baseline justify-between gap-2">'+
       '<p class="num text-[11px] font-bold text-ink-400 uppercase tracking-wide">'+esc(t.hora)+'</p>'+
+      (t.ts?'<p class="text-[10.5px] text-ink-300">'+rel(t.ts)+'</p>':'')+'</div>'+
       '<p class="text-[13.5px] text-ink-700 mt-0.5 leading-snug">'+esc(t.evento)+'</p></div>').join('')+'</div>';
 
+  // próximos
   document.getElementById('prox').innerHTML =
     '<ol class="space-y-3.5">'+d.proximos.map((p,i)=>
       '<li class="flex items-start gap-3">'+
@@ -191,13 +313,11 @@ function render(d){
   lucide.createIcons();
 }
 
-// carrega dados: ?r=nome-do-arquivo em data/
 const nome = new URLSearchParams(location.search).get('r') || 'latest';
 const s = document.createElement('script');
 s.src = 'data/' + encodeURIComponent(nome) + '.js';
 s.onload = () => render(window.REPORT);
-s.onerror = () => { document.body.innerHTML =
-  '<div class="max-w-md mx-auto p-8 text-center text-ink-500 text-sm">Dados do relatório não encontrados.</div>'; };
+s.onerror = () => { document.body.innerHTML = '<div class="max-w-md mx-auto p-8 text-center text-ink-500 text-sm">Dados do relatório não encontrados.</div>'; };
 document.head.appendChild(s);
 </script>
 </body>

@@ -1,7 +1,7 @@
 window.LIVE = {
- "ts": "2026-12-11T18:46:39.124Z",
+ "ts": "2026-12-11T18:51:39.134Z",
  "abasKimi": 3,
- "tools10min": 23,
+ "tools10min": 15,
  "filaPendentes": 1,
  "filaAndamento": 0,
  "acoes": []
