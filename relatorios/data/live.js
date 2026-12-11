@@ -1,8 +1,11 @@
 window.LIVE = {
- "ts": "2026-12-11T18:51:39.134Z",
+ "ts": "2026-12-11T20:17:01.705Z",
  "abasKimi": 3,
- "tools10min": 15,
- "filaPendentes": 1,
+ "filaPendentes": 0,
  "filaAndamento": 0,
- "acoes": []
+ "backlogFeitas": 0,
+ "backlogTotal": 4,
+ "acoes": [
+  "novo pedido: BK-001"
+ ]
 };
